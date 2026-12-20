@@ -1,0 +1,28 @@
+{
+  "library": {
+    "welcome": "Bon retour, {name}",
+    "heading": "Notre grainothèque",
+    "shared": "Partagé par {{gardener}}",
+    "available": "{0} sachets disponibles",
+    "filters": [
+      "Tous",
+      "De saison"
+    ]
+  },
+  "seed": {
+    "origin": "Récolté en {year} par {name}",
+    "saved": "Enregistré",
+    "notes": "Notes de culture",
+    "sunlight": "Ensoleillement"
+  },
+  "swap": {
+    "request": "Demander {count} sachets",
+    "pickup": "Retrait le {date}",
+    "thanks": "Merci, {name} !",
+    "cancel": "Annuler"
+  },
+  "preferences": {
+    "reminders": true,
+    "language": "Langue"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "library": {
+    "welcome": "Welcome back, {name}",
+    "heading": "Our seed library",
+    "shared": "Shared by {{gardener}}",
+    "available": "{0} of {1} packets available",
+    "filters": [
+      "All",
+      "In season",
+      "Saved"
+    ]
+  },
+  "seed": {
+    "origin": "Collected in {year} by {name}",
+    "save": "Add to garden",
+    "saved": "Saved",
+    "notes": "Growing notes",
+    "sunlight": "Sunlight"
+  },
+  "swap": {
+    "request": "Request {count} packets",
+    "pickup": "Pick up on {date}",
+    "thanks": "Thanks, {name}!",
+    "cancel": "Cancel"
+  },
+  "preferences": {
+    "reminders": true,
+    "language": "Language"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "library": {
+    "welcome": "{name}さん、おかえりなさい",
+    "heading": "みんなの種の図書館",
+    "shared": "{{gardener}}さんが共有",
+    "available": "全{1}袋のうち残り{0}袋",
+    "filters": [
+      "すべて",
+      "旬",
+      "保存済み"
+    ]
+  },
+  "seed": {
+    "origin": "{year}年に{name}さんが採取",
+    "save": "庭に追加",
+    "saved": "保存済み",
+    "notes": "栽培メモ",
+    "sunlight": "日当たり"
+  },
+  "swap": {
+    "request": "{count}袋を希望",
+    "pickup": "{date}に受け取る",
+    "thanks": "{name}さん、ありがとう！",
+    "cancel": "キャンセル"
+  },
+  "preferences": {
+    "reminders": true,
+    "language": "言語"
+  }
+}

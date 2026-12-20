@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'"
+    />
+    <title>AlignMint · 多语言资源校验</title>
+    <style>* {
+  box-sizing: border-box;
+}
+:root {
+  font:
+    15px/1.55 'Segoe UI',
+    'Microsoft YaHei',
+    sans-serif;
+  color: #152e2b;
+  background: #f3f6f3;
+  --green: #18634f;
+  --edge: #dde6e1;
+  --gray: #60746c;
+}
+body,
+h1,
+h2,
+p {
+  margin: 0;
+}
+button,
+select,
+input,
+textarea {
+  font: inherit;
+  min-width: 0;
+  color: inherit;
+  background: white;
+  border: 1px solid #d6ded9;
+  outline-offset: 3px;
+  border-radius: 9px;
+  padding: 9px 13px;
+}
+button,
+select {
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+button:hover:enabled {
+  background: #edf6ef;
+  border-color: #8fac9b;
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.primary,
+.primary:hover:enabled {
+  background: var(--green);
+  color: white;
+  border-color: var(--green);
+}
+.primary:hover:enabled {
+  filter: brightness(1.18);
+}
+.wrap {
+  width: min(1184px, 94%);
+  margin: 0 auto;
+}
+header {
+  background: white;
+  border-bottom: 1px solid var(--edge);
+}
+.head,
+.brand,
+.tools,
+.title,
+.filter,
+.pages,
+.actions,
+.tags {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.head {
+  padding: 17px 0;
+  gap: 18px;
+}
+.brand {
+  font: bold 26px Arial;
+  letter-spacing: -1.1px;
+}
+.sub {
+  font-size: 14px;
+  color: var(--gray);
+  padding-left: 18px;
+  border-left: 1px solid var(--edge);
+}
+.tools {
+  margin-left: auto;
+  justify-content: flex-end;
+}
+.overview {
+  margin: 28px 0 22px;
+  display: grid;
+  grid-template-columns: 30% 1fr;
+  align-items: center;
+  gap: 26px;
+  background: radial-gradient(ellipse at 50% 180%, #32685a, transparent 66%), #123d35;
+  color: white;
+  padding: 27px 32px;
+  border-radius: 19px;
+}
+.lead {
+  overflow-wrap: anywhere;
+}
+small {
+  font:
+    bold 12px Consolas,
+    monospace;
+  color: #b5e7c4;
+  letter-spacing: 1.8px;
+}
+h1 {
+  font-size: 24px;
+  line-height: 1.3;
+  margin: 4px 0;
+}
+#total {
+  color: #c4f699;
+  font-size: 49px;
+  vertical-align: -4px;
+}
+#base {
+  color: #c4dfd6;
+  font-size: 14px;
+}
+#tabs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(165px, 100%), 1fr));
+  gap: 12px;
+}
+#tabs button {
+  text-align: left;
+  overflow-wrap: anywhere;
+  padding: 16px 18px;
+  border-radius: 13px;
+  color: #f1fff8;
+  background: #ffffff0d;
+  border: 1px solid #ffffff38;
+}
+#tabs button:hover {
+  background: #ffffff22;
+}
+#tabs button[aria-pressed='true'] {
+  background: #deffbb;
+  color: #183b30;
+  border-color: #deffbb;
+}
+#tabs strong {
+  display: block;
+  font:
+    600 17px Consolas,
+    monospace;
+  margin-bottom: 16px;
+}
+#tabs b {
+  font-size: 23px;
+  margin-right: 6px;
+}
+#tabs span {
+  opacity: 0.86;
+  font-weight: 500;
+}
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+.panel,
+dialog {
+  border: 1px solid var(--edge);
+  border-radius: 17px;
+  background: white;
+  box-shadow: 0 5px 18px #0f382307;
+  overflow-wrap: anywhere;
+}
+.title {
+  padding: 18px 22px;
+  min-height: 76px;
+  border-bottom: 1px solid #edf1ed;
+}
+h2 {
+  font-size: 19px;
+  margin-right: auto;
+}
+#summary,
+.pages,
+footer {
+  font-size: 13px;
+  color: var(--gray);
+}
+.title button,
+.pages button {
+  font-size: 13px;
+  padding: 7px 10px;
+}
+.filter {
+  padding: 16px 21px;
+}
+#search {
+  flex: 1;
+}
+.row {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  text-align: left;
+  gap: 12px;
+  min-height: 58px;
+  border: 0;
+  border-top: 1px solid #eff1ee;
+  border-radius: 0;
+  padding: 13px 20px;
+  border-left: 4px solid transparent;
+}
+.row[aria-pressed='true'] {
+  background: #eff9ee;
+  border-left-color: #237454;
+}
+.row code {
+  flex: 1;
+}
+code {
+  font:
+    600 14px/1.5 Consolas,
+    monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.badge,
+.chip {
+  font-size: 13px;
+  padding: 4px 9px;
+  font-weight: 600;
+  border-radius: 6px;
+}
+.tokens {
+  background: #fff1df;
+  color: #99500c;
+}
+.missing,
+.minus {
+  background: #ffebec;
+  color: #ae3443;
+}
+.extra,
+.plus {
+  background: #e7effc;
+  color: #305b9c;
+}
+.length,
+.type {
+  background: #f1eaff;
+  color: #714197;
+}
+.pages {
+  border-top: 1px solid var(--edge);
+  padding: 13px 20px;
+  justify-content: center;
+  gap: 18px;
+}
+#detail {
+  padding: 23px 24px 9px;
+}
+#detail > code {
+  display: block;
+  font-size: 18px;
+  margin-bottom: 13px;
+}
+.tags {
+  gap: 6px;
+  margin: 6px 0 20px;
+}
+label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: 18px;
+  color: #456558;
+}
+pre,
+textarea {
+  display: block;
+  font:
+    16px/1.65 'Segoe UI',
+    'Microsoft YaHei',
+    sans-serif;
+  margin: 7px 0 0;
+  padding: 13px 15px;
+  border-radius: 10px;
+  width: 100%;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: #f3f6f4;
+  max-height: 180px;
+  overflow: auto;
+}
+textarea {
+  background: #fff;
+  resize: vertical;
+  min-height: 100px;
+  border: 1px solid #95b9aa;
+}
+.actions {
+  justify-content: flex-end;
+  margin-top: 17px;
+}
+#msg {
+  margin: 5px 24px 18px;
+  font-size: 14px;
+  color: #235f45;
+  min-height: 22px;
+}
+#msg.error,
+#problem {
+  color: #ac3348;
+}
+.empty {
+  text-align: center;
+  padding: 48px 12px;
+  color: var(--gray);
+}
+footer {
+  padding: 21px 2px 32px;
+}
+dialog {
+  width: min(480px, 94%);
+  padding: 26px;
+}
+dialog::backdrop {
+  background: #102c2766;
+}
+dialog input {
+  display: block;
+  width: 100%;
+  margin: 7px 0;
+}
+dialog p {
+  font-size: 14px;
+  margin: 14px 0;
+  color: var(--gray);
+}
+@media (max-width: 900px) {
+  .grid,
+  .overview {
+    grid-template-columns: 100%;
+  }
+  .overview {
+    gap: 15px;
+  }
+  .sub {
+    display: none;
+  }
+  #tabs strong {
+    margin-bottom: 5px;
+  }
+}
+@media (max-width: 640px) {
+  .head {
+    gap: 12px;
+  }
+  .tools {
+    margin-left: 0;
+    gap: 5px;
+  }
+  button {
+    padding: 8px;
+    font-size: 13px;
+  }
+  .overview {
+    padding: 17px;
+    margin: 14px 0;
+  }
+  #tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+  #tabs button {
+    padding: 9px;
+  }
+  #tabs strong {
+    font-size: 14px;
+  }
+  .filter,
+  .title,
+  .row,
+  #detail {
+    padding: 12px;
+  }
+  .title h2 {
+    font-size: 17px;
+  }
+  .title {
+    gap: 6px;
+  }
+  .title button {
+    padding: 6px;
+  }
+  #search {
+    width: 100%;
+    flex: auto;
+  }
+  #filter {
+    width: 100%;
+  }
+  .row {
+    gap: 5px;
+  }
+  .row code {
+    font-size: 13px;
+  }
+  #total {
+    font-size: 36px;
+  }
+}
+</style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap head">
+        <div class="brand">
+          <svg viewBox="0 0 44 44" width="38" height="38" aria-hidden="true">
+            <rect width="44" height="44" rx="12" fill="#174e43" />
+            <path d="M10 27Q8 11 24 11H34V16Q35 32 21 32H15L26 19Z" fill="#bcf596" /></svg
+          >AlignMint
+        </div>
+        <span class="sub">多语言资源校验</span>
+        <div class="tools">
+          <button id="reset">恢复示例</button><button id="report">导出诊断 ↓</button
+          ><button id="open" class="primary">＋ 导入语言包</button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="overview">
+        <div class="lead">
+          <small>LOCALIZATION　/　AUDIT</small>
+          <h1><b id="total"></b> 项待处理</h1>
+          <div id="base"></div>
+        </div>
+        <div id="tabs" aria-label="选择译文"></div>
+      </section>
+      <div class="grid">
+        <section class="panel">
+          <div class="title">
+            <h2>问题清单</h2>
+            <span id="summary"></span>
+          </div>
+          <div class="filter">
+            <input id="search" type="search" placeholder="搜索键路径…" aria-label="搜索键路径" /><select
+              id="filter"
+              aria-label="问题类型"
+            ></select>
+          </div>
+          <div id="rows"></div>
+          <div class="pages">
+            <button id="prev" aria-label="上一页">←</button><span id="page"></span
+            ><button id="next" aria-label="下一页">→</button>
+          </div>
+        </section>
+        <section class="panel">
+          <div class="title">
+            <h2>校对译文</h2>
+            <button id="undo" disabled>↶ 撤销</button><button id="export">导出当前译文 ↓</button>
+          </div>
+          <div id="detail"></div>
+          <div id="msg" role="status"></div>
+        </section>
+      </div>
+      <footer>只在本页内存中处理，关闭前请导出已保存的修改。检查结构与占位符，不评估翻译质量。</footer>
+    </main>
+    <dialog id="dialog">
+      <h2>载入语言包</h2>
+      <p>UTF-8 JSON 对象，每个文件最多 1 MiB，文件名须不同。载入会替换当前工作区，请先导出修改。</p>
+      <label>基线语言包<input type="file" id="source" accept=".json" /></label>
+      <label
+        >译文语言包（1 至 8 个，可多选）<input type="file" id="targets" multiple accept=".json"
+      /></label>
+      <p id="problem" role="alert"></p>
+      <div class="tools">
+        <button id="cancel">取消</button><button id="start" class="primary">载入并检查</button>
+      </div>
+    </dialog>
+    <script>"use strict";(()=>{function N(e){return e===null?"null":Array.isArray(e)?"array":typeof e}function H(e){if(new TextEncoder().encode(e).length>1048576)throw Error("文件不能超过 1 MiB");e=e.replace(/^\uFEFF/,"");let t;try{t=JSON.parse(e)}catch{throw Error("JSON 格式错误，请检查引号、括号和逗号")}let n=[],s=0;for(let c of e.matchAll(/"(?:[^"\\]|\\.)*"\s*:?|[{}\[\]]|[^\s,:\[\]{}"]+/g)){let i=c[0];if(i==="}"||i==="]"){n.pop();continue}if(i.startsWith('"')&&i.endsWith(":")){let r=JSON.parse(i.slice(0,-1));if(r.length>128)throw Error("单个键名不能超过 128 个 UTF-16 码元");let a=n.at(-1);if(a.has(r))throw Error("同一对象中有重复键 "+JSON.stringify(r));a.add(r);continue}if(++s>1e4)throw Error("每个语言包至多包含 10,000 个值");if(i==="{"||i==="["){if(n.push(new Set),n.length>20)throw Error("对象和数组嵌套不能超过 20 层")}else if(/^[0-9-]/.test(i)&&(!Number.isFinite(Number(i))||Math.abs(Number(i))>Number.MAX_SAFE_INTEGER))throw Error("数字超出支持范围")}return t}function ee(e){let t=H(e);if(N(t)!=="object")throw Error("语言包根节点必须是 JSON 对象");return t}function te(e){if(e.length>1048576)throw Error("文件不能超过 1 MiB");let t;try{t=new TextDecoder("utf-8",{fatal:!0,ignoreBOM:!0}).decode(e)}catch{throw Error("文件必须采用 UTF-8 编码")}return ee(t)}function X(e,t){return e+"/"+t.replaceAll("~","~0").replaceAll("/","~1")}function Y(e){let t=/(?<!\{)(\{\{?)\s*([_\p{L}][\p{L}\p{N}_.-]*|[0-9]+)\s*(\}\}?)(?!\})/gu;return Array.from(e.matchAll(t)).filter(n=>n[1].length===n[3].length).map(n=>n[1]+n[2]+n[3])}function Z(e,t){let n=new Map;for(let s of t)n.set(s,(n.get(s)??0)+1);return e.filter(s=>{let c=n.get(s)??0;return c?(n.set(s,c-1),!1):!0})}function de(e,t,n=new Set){let s=[];function c(i,r,a){if(n.has(a))return;let u=(p,g=[],h=[])=>s.push({path:a,kind:p,missing:g,extra:h});if(i===void 0)u("extra");else if(r===void 0)u("missing");else if(N(i)!==N(r))u("type");else if(typeof i=="string"&&typeof r=="string"){let p=Y(i),g=Y(r),h=Z(p,g),M=Z(g,p);(h.length||M.length)&&u("tokens",h,M)}else if(Array.isArray(i)&&Array.isArray(r))i.length!==r.length?u("length"):i.forEach((p,g)=>c(p,r[g],X(a,String(g))));else if(i&&typeof i=="object"){let p=i,g=r;for(let h of new Set([...Object.keys(p),...Object.keys(g)]))c(Object.hasOwn(p,h)?p[h]:void 0,Object.hasOwn(g,h)?g[h]:void 0,X(a,h))}}return c(e,t,""),s}function U(e){if(!e.startsWith("/")||/~(?![01])/.test(e))throw Error("无效的 JSON Pointer");return e.slice(1).split("/").map(t=>t.replaceAll("~1","/").replaceAll("~0","~"))}function ne(e,t){let n=e;for(let s of t){if(!n||typeof n!="object"||!Object.hasOwn(n,s)||Array.isArray(n)&&s==="length")return;n=n[s]}return n}function q(e,t){return ne(e,U(t))}function re(e,t,n){let s=structuredClone(e),c=U(t),i=c.pop(),r=ne(s,c);if(!r||typeof r!="object")throw Error("找不到父节点");if(Array.isArray(r)){if(n===void 0||!/^(0|[1-9]\d*)$/.test(i)||+i>=r.length)throw Error("无效的数组下标");r[+i]=n}else n===void 0?delete r[i]:Object.defineProperty(r,i,{value:n,writable:!0,enumerable:!0,configurable:!0});return ee(JSON.stringify(s))}var K=8;function P(e,t,n=[]){if(!t.length||t.length>K)throw Error("请选择 1 至 8 个译文文件");let s=[e,...t].map(r=>r.name);if(new Set(s).size!==s.length)throw Error("语言包文件名必须互不相同");let c=new Set(n);for(let r of c)U(r);let i=t.map(r=>({name:r.name,issues:de(e.data,r.data,c)}));return{base:e.name,ignored:[...c],total:i.reduce((r,a)=>r+a.issues.length,0),results:i}}var se={library:{welcome:"Welcome back, {name}",heading:"Our seed library",shared:"Shared by {{gardener}}",available:"{0} of {1} packets available",filters:["All","In season","Saved"]},seed:{origin:"Collected in {year} by {name}",save:"Add to garden",saved:"Saved",notes:"Growing notes",sunlight:"Sunlight"},swap:{request:"Request {count} packets",pickup:"Pick up on {date}",thanks:"Thanks, {name}!",cancel:"Cancel"},preferences:{reminders:!0,language:"Language"}};var ae={library:{welcome:"欢迎回来，{user}",heading:"我们的种子图书馆",shared:"由 {gardener} 分享",available:"共 {1} 袋，剩余 {0} 袋",filters:["全部","当季","已收藏"]},seed:{origin:"{name} 于 {year} 年采集",save:"加入花园",saved:"已收藏",notes:"种植笔记"},swap:{request:"申请种子",pickup:"在 {date} 领取",thanks:"谢谢，{name}！",cancel:"取消",archived:"已归档"},preferences:{reminders:"是",language:"语言"}};var ie={library:{welcome:"Bon retour, {name}",heading:"Notre grainothèque",shared:"Partagé par {{gardener}}",available:"{0} sachets disponibles",filters:["Tous","De saison"]},seed:{origin:"Récolté en {year} par {name}",saved:"Enregistré",notes:"Notes de culture",sunlight:"Ensoleillement"},swap:{request:"Demander {count} sachets",pickup:"Retrait le {date}",thanks:"Merci, {name} !",cancel:"Annuler"},preferences:{reminders:!0,language:"Langue"}};var oe={library:{welcome:"{name}さん、おかえりなさい",heading:"みんなの種の図書館",shared:"{{gardener}}さんが共有",available:"全{1}袋のうち残り{0}袋",filters:["すべて","旬","保存済み"]},seed:{origin:"{year}年に{name}さんが採取",save:"庭に追加",saved:"保存済み",notes:"栽培メモ",sunlight:"日当たり"},swap:{request:"{count}袋を希望",pickup:"{date}に受け取る",thanks:"{name}さん、ありがとう！",cancel:"キャンセル"},preferences:{reminders:!0,language:"言語"}};var o=e=>document.getElementById(e),d=(e,t="",n="")=>{let s=document.createElement(e);return s.textContent=t,s.className=n,s},T=(e,t,n="")=>{let s=d("button",e,n);return s.onclick=t,s},F={tokens:"占位符",missing:"缺少键",extra:"多余键",type:"类型",length:"数组长度"},R=[{name:"en.json",data:se},{name:"zh-CN.json",data:ae},{name:"fr.json",data:ie},{name:"ja.json",data:oe}],A=R[0],y=R.slice(1),f=0,m=0,L="",k=P(A,y),v=null,B=!1,S=!1,O=o("search"),x=o("filter"),I=o("dialog"),z=e=>JSON.stringify(e).slice(1,-1).replace(/[\u202a-\u202e\u2066-\u2069]/g,t=>"\\u"+t.charCodeAt(0).toString(16)),w=(e="",t=!1)=>{o("msg").textContent=e,o("msg").classList.toggle("error",t)};function j(){return!S||confirm("放弃尚未保存的输入？")}function W(e){return d("label",e)}function ye(e){S=!1;let t=o("detail");if(t.replaceChildren(),!e){t.append(d("div",k.results[f].issues.length?"没有符合条件的问题":"✓  当前译文通过检查","empty"));return}let{path:n,kind:s,missing:c,extra:i}=e,r=q(A.data,n),a=q(y[f].data,n),u=d("div","","tags");u.append(d("span",F[s],"badge "+s));let p=l=>l.slice(0,5).join(" ")+(l.length>5?" … 共 "+l.length+" 个":"");c.length&&u.append(d("span","缺少 "+p(c),"chip minus")),i.length&&u.append(d("span","多出 "+p(i),"chip plus")),s==="type"&&u.append(d("span",N(a)+" → "+N(r),"chip")),s==="length"&&Array.isArray(r)&&Array.isArray(a)&&u.append(d("span",a.length+" → "+r.length,"chip"));let g=typeof r=="string",h=l=>l===void 0?"（无此键）":typeof l=="string"?l:JSON.stringify(l,null,2);t.append(d("code",z(n)),u,W("基线　/　"+A.name),d("pre",h(r)));let M=d("div","","actions");function G(l){try{let E=y[f],J=re(E.data,n,l);v={index:f,item:E,path:n},y[f]={...E,data:J},k=P(A,y),B=!0,b(),k.results[f].issues.some(V=>V.path===n)?w("修改已保存，当前键仍有问题。",!0):w("已更新当前译文，请记得导出。")}catch(E){w(E.message,!0)}}let Q=y[f].name;if(s==="extra"){t.append(W("译文　/　"+Q),d("pre",h(a)));let l=T("删除多余键",()=>G(void 0),"primary");l.id="remove",M.append(l)}else{let l=d("textarea");l.id="edit",l.spellcheck=!1,l.value=a===void 0?"":g?h(a):JSON.stringify(a,null,2),l.oninput=()=>{S=!0,w("输入尚未保存。")};let E=W("译文　/　"+Q+(g?" · 文本":" · JSON"));E.htmlFor="edit";let J=T("填入基线",()=>{l.value=h(r),S=!0,l.focus(),w("请翻译后保存。")}),V=T("保存并复查",()=>{try{G(g?l.value:H(l.value))}catch(ue){w(ue.message,!0)}},"primary");V.id="apply",J.id="copy",t.append(E,l),M.append(J,V)}t.append(M)}function b(){w(),o("total").textContent=String(k.total),o("base").textContent="基线  "+A.name+"　/　"+y.length+" 份译文",o("tabs").replaceChildren(...k.results.map((a,u)=>{let p=T("",()=>{u!==f&&j()&&(f=u,$(),b())});return p.setAttribute("aria-pressed",String(f===u)),p.append(d("strong",a.name),d("b",a.issues.length?String(a.issues.length):"✓"),d("span",a.issues.length?"项问题":"已通过")),p})),o("undo").disabled=!v;let e=k.results[f].issues,t=x.value;x.replaceChildren(new Option("全部类型",""),...Object.keys(F).map(a=>new Option(F[a]+" · "+e.filter(u=>u.kind===a).length,a))),x.value=t;let n=O.value.toLowerCase(),s=e.filter(a=>(!t||a.kind===t)&&z(a.path).toLowerCase().includes(n)),c=Math.max(1,Math.ceil(s.length/8));m=Math.min(m,c-1);let i=s.slice(m*8,m*8+8),r=i.find(a=>a.path===L)??i[0];L=r?.path??"",o("summary").textContent=s.length+" / "+e.length+" 项",o("rows").replaceChildren(...i.map(a=>{let u=T("",()=>{a.path!==L&&j()&&(L=a.path,b(),innerWidth<=900&&o("detail").scrollIntoView({block:"start"}))},"row");return u.setAttribute("aria-pressed",String(a===r)),u.append(d("code",z(a.path)),d("span",F[a.kind],"badge "+a.kind)),u})),o("page").textContent=m+1+" / "+c,o("prev").disabled=!m,o("next").disabled=m===c-1,ye(r)}function $(){O.value="",x.value="",L="",m=0}function le(e){let t=P(e[0],e.slice(1));A=e[0],y=e.slice(1),k=t,f=0,v=null,B=!1,$(),b()}var D="",_="";x.onfocus=()=>{D=x.value};x.onchange=()=>{if(!j()){x.value=D;return}D=x.value,m=0,b()};O.onfocus=()=>{_=O.value};O.oninput=()=>{if(!j()){O.value=_;return}_=O.value,m=0,b()};o("prev").onclick=()=>{j()&&(m--,b())};o("next").onclick=()=>{j()&&(m++,b())};o("undo").onclick=()=>{!v||!j()||(f=v.index,y[f]=v.item,$(),L=v.path,v=null,k=P(A,y),m=Math.max(0,Math.floor(k.results[f].issues.findIndex(e=>e.path===L)/8)),b(),w("已撤销上次修改。"))};o("reset").onclick=()=>{(!B&&!S&&A===R[0]||confirm("恢复示例会替换当前工作区，继续吗？"))&&le(R)};o("open").onclick=()=>{o("problem").textContent="",I.showModal()};o("cancel").onclick=()=>I.close();async function ke(e){try{if(e.size>1048576)throw Error("文件不能超过 1 MiB");return{name:e.name,data:te(new Uint8Array(await e.arrayBuffer()))}}catch(t){throw Error(e.name+" · "+t.message)}}var C=0;I.onclose=()=>{C++,o("start").disabled=!1};o("start").onclick=async()=>{let e=++C;o("problem").textContent="",o("start").disabled=!0;try{let t=o("source").files?.[0],n=Array.from(o("targets").files??[]);if(!t||!n.length||n.length>K)throw Error("请指定基线和 1 至 8 个译文文件。");let s=await Promise.all([t,...n].map(ke));if(e!==C||!I.open||(B||S)&&!confirm("载入后原有修改会被替换，继续吗？"))return;le(s),I.close()}catch(t){e===C&&(o("problem").textContent=t.message)}finally{e===C&&(o("start").disabled=!1)}};function ce(e,t){if(S){w("请先保存当前输入，再导出。",!0);return}let n=d("a");n.href=URL.createObjectURL(new Blob([JSON.stringify(e)],{type:"application/json"})),n.download=t,n.click(),setTimeout(()=>URL.revokeObjectURL(n.href),3e4)}o("report").onclick=()=>ce(k,"alignmint-report.json");o("export").onclick=()=>ce(y[f].data,"checked-"+y[f].name.replace(/\.json$/i,"")+".json");b();})();
+</script>
+  </body>
+</html>

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'"
+    />
+    <title>AlignMint · 多语言资源校验</title>
+    <!--css-->
+  </head>
+  <body>
+    <header>
+      <div class="wrap head">
+        <div class="brand">
+          <svg viewBox="0 0 44 44" width="38" height="38" aria-hidden="true">
+            <rect width="44" height="44" rx="12" fill="#174e43" />
+            <path d="M10 27Q8 11 24 11H34V16Q35 32 21 32H15L26 19Z" fill="#bcf596" /></svg
+          >AlignMint
+        </div>
+        <span class="sub">多语言资源校验</span>
+        <div class="tools">
+          <button id="reset">恢复示例</button><button id="report">导出诊断 ↓</button
+          ><button id="open" class="primary">＋ 导入语言包</button>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <section class="overview">
+        <div class="lead">
+          <small>LOCALIZATION　/　AUDIT</small>
+          <h1><b id="total"></b> 项待处理</h1>
+          <div id="base"></div>
+        </div>
+        <div id="tabs" aria-label="选择译文"></div>
+      </section>
+      <div class="grid">
+        <section class="panel">
+          <div class="title">
+            <h2>问题清单</h2>
+            <span id="summary"></span>
+          </div>
+          <div class="filter">
+            <input id="search" type="search" placeholder="搜索键路径…" aria-label="搜索键路径" /><select
+              id="filter"
+              aria-label="问题类型"
+            ></select>
+          </div>
+          <div id="rows"></div>
+          <div class="pages">
+            <button id="prev" aria-label="上一页">←</button><span id="page"></span
+            ><button id="next" aria-label="下一页">→</button>
+          </div>
+        </section>
+        <section class="panel">
+          <div class="title">
+            <h2>校对译文</h2>
+            <button id="undo" disabled>↶ 撤销</button><button id="export">导出当前译文 ↓</button>
+          </div>
+          <div id="detail"></div>
+          <div id="msg" role="status"></div>
+        </section>
+      </div>
+      <footer>只在本页内存中处理，关闭前请导出已保存的修改。检查结构与占位符，不评估翻译质量。</footer>
+    </main>
+    <dialog id="dialog">
+      <h2>载入语言包</h2>
+      <p>UTF-8 JSON 对象，每个文件最多 1 MiB，文件名须不同。载入会替换当前工作区，请先导出修改。</p>
+      <label>基线语言包<input type="file" id="source" accept=".json" /></label>
+      <label
+        >译文语言包（1 至 8 个，可多选）<input type="file" id="targets" multiple accept=".json"
+      /></label>
+      <p id="problem" role="alert"></p>
+      <div class="tools">
+        <button id="cancel">取消</button><button id="start" class="primary">载入并检查</button>
+      </div>
+    </dialog>
+    <!--app-->
+  </body>
+</html>
